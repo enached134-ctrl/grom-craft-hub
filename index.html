@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#02040a" />
+  <link rel="icon" href="assets/favicon.png" />
+  <title>GROM · Craft Hub</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <button class="brand" data-view="dashboard"><span class="brand-mark" aria-hidden="true"></span><span><b>GROM</b><small>CRAFT HUB</small></span></button>
+      <nav>
+        <button class="nav active" data-view="dashboard">⌂ <span>Panou</span></button>
+        <button class="nav" data-view="craft">⚗ <span>Crafting</span></button>
+        <button class="nav" data-view="prices">€ <span>Prețuri arme</span></button>
+        <button class="nav" data-view="storage">▣ <span>Depozite</span></button>
+        <button class="nav" data-view="garage">◆ <span>Garaj</span></button>
+        <button class="nav" data-view="editor">⚙ <span>Editor</span></button>
+      </nav>
+      <div class="save"><i></i><span>Salvare automată<br><small>pe acest calculator</small></span></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topline">
+        <div><p>GROM · CENTRU DE CALCUL</p><h1 id="page-title">Panou</h1></div>
+        <label class="global-search">⌕ <input id="global-search" type="search" placeholder="Caută…" /></label>
+      </header>
+
+      <section id="dashboard-view" class="view active">
+        <div id="stats" class="stats"></div>
+        <div class="dashboard-grid">
+          <article class="panel intro"><p class="kicker">GROM</p><h2>Crafting, prețuri, depozite și garaj într-un singur loc.</h2><p>Selectează armele și atașamentele, scrie cantitatea și vezi imediat componentele, barele, niturile și minereurile necesare.</p><button class="primary" data-view="craft">DESCHIDE CALCULATORUL</button></article>
+          <article class="panel"><div class="panel-head"><h3>Stoc rapid</h3><button class="link" data-view="storage">Vezi depozitele</button></div><div id="low-stock" class="compact-list"></div></article>
+        </div>
+        <article class="panel recent"><div class="panel-head"><h3>Ultimele mișcări</h3></div><div id="recent-log"></div></article>
+      </section>
+
+      <section id="craft-view" class="view">
+        <div class="toolbar"><div id="recipe-filters" class="filters"></div><button id="clear-selection" class="ghost">Golește selecția</button></div>
+        <div class="craft-layout">
+          <div><div id="recipe-grid" class="recipe-grid"></div></div>
+          <aside class="calc panel">
+            <p class="kicker">CALCULATOR COMPLET</p><h2>Necesar pentru selecție</h2>
+            <div id="selected-products" class="calc-block"></div>
+            <div id="direct-needs" class="calc-block"></div>
+            <div id="bar-needs" class="calc-block"></div>
+            <div id="raw-needs" class="calc-block"></div>
+            <div id="stock-plan" class="calc-block"></div>
+            <button id="consume-plan" class="primary" disabled>SCADE PLANUL DIN DEPOZIT</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="prices-view" class="view">
+        <div class="toolbar"><div><p class="kicker">CENTRU OPERAȚIONAL</p><h2>Prețuri arme</h2></div><div class="price-toolbar"><span id="price-count"></span><button class="primary" id="add-price">+ ADAUGĂ</button></div></div>
+        <div id="price-grid" class="price-grid"></div>
+      </section>
+
+      <section id="storage-view" class="view">
+        <div class="toolbar"><div><p class="kicker">INVENTAR LOCAL</p><h2>Stocuri operaționale</h2></div><button id="add-stock-item" class="primary">+ ARTICOL</button></div>
+        <div id="storage-groups"></div>
+      </section>
+
+      <section id="garage-view" class="view">
+        <div class="toolbar"><div class="filters"><button class="filter active" data-garage="Premium">Premium</button><button class="filter" data-garage="Non-premium">Non-premium</button></div><button id="add-vehicle" class="primary">+ VEHICUL</button></div>
+        <div id="garage-summary" class="stats mini"></div>
+        <div id="garage-grid" class="garage-grid"></div>
+      </section>
+
+      <section id="editor-view" class="view">
+        <div class="editor-tabs"><button class="active" data-editor="categories">Categorii</button><button data-editor="recipes">Rețete</button><button data-editor="prices">Prețuri arme</button><button data-editor="inventory">Depozite</button><button data-editor="garage">Garaj</button><button data-editor="backup">Backup</button></div>
+        <div id="editor-content" class="panel editor-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="modal"><form method="dialog" id="modal-form"><div class="modal-head"><div><p class="kicker" id="modal-kicker">EDITOR</p><h2 id="modal-title"></h2></div><button class="icon-btn" value="cancel" aria-label="Închide">×</button></div><div id="modal-fields" class="form-grid"></div><div class="modal-actions"><button value="cancel" class="ghost">Renunță</button><button id="modal-save" value="default" class="primary">Salvează</button></div></form></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="default-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
