@@ -2766,12 +2766,18 @@ window.MIKE_DEFAULT = {
     return weapon;
   }).filter(Boolean);
 
-  // Arme NEO care nu au variantă Cayo.
+  // Arme NEO cu rețetă proprie (fără variantă Cayo sau cu rețetă diferită de Cayo).
   const neoOnlyWeapons = [
     {
       name: 'Combat PDW',
       icon: 'assets/items/combat-pdw.png',
       ingredients: [['Pat mitralieră',1],['Cadru SMG',1],['Arc SMG',1],['Țeavă SMG',1],['Încărcător SMG',1],['Nituri',25]],
+      attachments: []
+    },
+    {
+      name: 'Gusenberg',
+      icon: 'assets/items/gusenberg.png',
+      ingredients: [['Cadru SMG',1],['Arc SMG',1],['Țeavă SMG',1],['Încărcător SMG',1],['Nituri',25]],
       attachments: []
     }
   ];
