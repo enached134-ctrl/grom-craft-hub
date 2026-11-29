@@ -2765,6 +2765,25 @@ window.MIKE_DEFAULT = {
     }
     return weapon;
   }).filter(Boolean);
+
+  // Arme NEO care nu au variantă Cayo.
+  const neoOnlyWeapons = [
+    {
+      name: 'Combat PDW',
+      icon: 'assets/items/combat-pdw.png',
+      ingredients: [['Pat mitralieră',1],['Cadru SMG',1],['Arc SMG',1],['Țeavă SMG',1],['Încărcător SMG',1],['Nituri',25]],
+      attachments: []
+    }
+  ];
+  neoOnlyWeapons.forEach(weapon => neoWeapons.push({
+    id: `neo${neoWeapons.length + 1}`,
+    name: weapon.name,
+    category: 'Arme NEO',
+    yieldQty: 1,
+    icon: weapon.icon,
+    ingredients: weapon.ingredients.map(([name, qty]) => ({name, qty})),
+    attachments: weapon.attachments
+  }));
   data.recipes = data.recipes.filter(recipe => recipe.category !== 'Arme NEO').concat(neoWeapons);
 
   data.prices = [
